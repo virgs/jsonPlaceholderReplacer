@@ -83,7 +83,12 @@ jobs:
             fi
             ./cc-test-reporter format-coverage -t clover coverage/clover.xml --output coverage/codeclimate.json
             cp coverage/clover.xml .     
-            ./cc-test-reporter after-build --coverage-input-type clover --exit-code $?
+            if ! ./cc-test-reporter after-build --coverage-input-type clover --exit-code 0; then
+              echo "Code Climate upload failed; coverage remains available in CircleCI artifacts."
+            fi
+      - store_artifacts:
+          path: coverage
+          destination: coverage
 
 workflows:
   pr-workflow: # this can be any name you choose
