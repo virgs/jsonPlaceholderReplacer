@@ -31,7 +31,9 @@ jobs:
           name: Setup code climate test-reporter
           command: |
             # download test reporter as a static binary
-            curl -L https://codeclimate.com/downloads/test-reporter/test-reporter-latest-linux-amd64 > ./cc-test-reporter
+            curl --fail --location --retry 3 https://github.com/codeclimate/test-reporter/releases/download/v0.11.1/artifacts.tar.gz --output /tmp/cc-test-reporter.tar.gz
+            tar -xf /tmp/cc-test-reporter.tar.gz -C /tmp ./artifacts/bin/test-reporter-0.11.1-linux-amd64
+            cp /tmp/artifacts/bin/test-reporter-0.11.1-linux-amd64 ./cc-test-reporter
             chmod +x ./cc-test-reporter
       - run:
           command: npm run build
@@ -60,7 +62,9 @@ jobs:
           name: Setup code climate test-reporter
           command: |
             # download test reporter as a static binary
-            curl -L https://codeclimate.com/downloads/test-reporter/test-reporter-latest-linux-amd64 > ./cc-test-reporter
+            curl --fail --location --retry 3 https://github.com/codeclimate/test-reporter/releases/download/v0.11.1/artifacts.tar.gz --output /tmp/cc-test-reporter.tar.gz
+            tar -xf /tmp/cc-test-reporter.tar.gz -C /tmp ./artifacts/bin/test-reporter-0.11.1-linux-amd64
+            cp /tmp/artifacts/bin/test-reporter-0.11.1-linux-amd64 ./cc-test-reporter
             chmod +x ./cc-test-reporter
       - run:
           command: npm run lint
@@ -79,7 +83,12 @@ jobs:
             fi
             ./cc-test-reporter format-coverage -t clover coverage/clover.xml --output coverage/codeclimate.json
             cp coverage/clover.xml .     
-            ./cc-test-reporter after-build --coverage-input-type clover --exit-code $?
+            if ! ./cc-test-reporter after-build --coverage-input-type clover --exit-code 0; then
+              echo "Code Climate upload failed; coverage remains available in CircleCI artifacts."
+            fi
+      - store_artifacts:
+          path: coverage
+          destination: coverage
 
 workflows:
   pr-workflow: # this can be any name you choose
