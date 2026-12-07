@@ -32,7 +32,7 @@ jobs:
           command: |
             # download test reporter as a static binary
             curl --fail --location --retry 3 https://github.com/codeclimate/test-reporter/releases/download/v0.11.1/artifacts.tar.gz --output /tmp/cc-test-reporter.tar.gz
-            tar -xzf /tmp/cc-test-reporter.tar.gz -C /tmp ./artifacts/bin/test-reporter-0.11.1-linux-amd64
+            tar -xf /tmp/cc-test-reporter.tar.gz -C /tmp ./artifacts/bin/test-reporter-0.11.1-linux-amd64
             cp /tmp/artifacts/bin/test-reporter-0.11.1-linux-amd64 ./cc-test-reporter
             chmod +x ./cc-test-reporter
       - run:
@@ -63,7 +63,7 @@ jobs:
           command: |
             # download test reporter as a static binary
             curl --fail --location --retry 3 https://github.com/codeclimate/test-reporter/releases/download/v0.11.1/artifacts.tar.gz --output /tmp/cc-test-reporter.tar.gz
-            tar -xzf /tmp/cc-test-reporter.tar.gz -C /tmp ./artifacts/bin/test-reporter-0.11.1-linux-amd64
+            tar -xf /tmp/cc-test-reporter.tar.gz -C /tmp ./artifacts/bin/test-reporter-0.11.1-linux-amd64
             cp /tmp/artifacts/bin/test-reporter-0.11.1-linux-amd64 ./cc-test-reporter
             chmod +x ./cc-test-reporter
       - run:
